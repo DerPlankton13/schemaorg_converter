@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from metadata_converter.load import load_to_jsonld
-from metadata_converter.schema_org_models.schemaorg_models import Person
+from schemaorg_converter.load import load_to_jsonld
+from schemaorg_converter.schema_org_models.schemaorg_models import Person
 
 
 def test_load_to_jsonld_writes_file_with_id_verbatim(tmp_path):

@@ -1,4 +1,4 @@
-# metadata_converter — Implementation Reference
+# schemaorg_converter — Implementation Reference
 
 The authoritative description of the internal architecture — package layout,
 the schema.org models, the flat-data load pipeline (extract → transform →
@@ -16,7 +16,7 @@ so a fork knows exactly what to change.
 ## Hardcoded project-specifics
 
 This package was intended to be a general-purpose schema.org converter, but the
-**biosamples uplift** (`src/metadata_converter/biosamples/uplifting.py`) has
+**biosamples uplift** (`src/schemaorg_converter/biosamples/uplifting.py`) has
 accumulated BIOcean5D-specific assumptions. Forking is the recommended path for
 other projects. This section enumerates the coupling.
 

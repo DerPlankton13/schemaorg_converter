@@ -17,7 +17,7 @@ like ``category`` would be silently dropped on the way back out.
 import pytest
 from pydantic import ValidationError
 
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     Action,
     CreativeWork,
     Product,

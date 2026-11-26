@@ -1,6 +1,6 @@
 import pandas as pd
 
-from metadata_converter.flat_data.transform.cleaning_plugin import Plugin
+from schemaorg_converter.flat_data.transform.cleaning_plugin import Plugin
 
 
 class AttachSamplesToAnalyses(Plugin):

@@ -7,9 +7,9 @@ guardrails that dispatch relies on.
 
 import pytest
 
-from metadata_converter.biosamples.config import BiosamplesUpliftRecordConfig
-from metadata_converter.config import load_uplift_config, load_uplift_record_config
-from metadata_converter.uplift.config import GenericUpliftConfig
+from schemaorg_converter.biosamples.config import BiosamplesUpliftRecordConfig
+from schemaorg_converter.config import load_uplift_config, load_uplift_record_config
+from schemaorg_converter.uplift.config import GenericUpliftConfig
 
 
 def write_toml(path, body: str) -> str:

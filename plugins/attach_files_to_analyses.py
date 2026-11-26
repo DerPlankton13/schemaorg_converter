@@ -1,9 +1,9 @@
 import logging
 
 import pandas as pd
-from metadata_converter.flat_data.transform.cleaning_plugin import Plugin
-from metadata_converter.flat_data.transform.reshape import split_values
-from metadata_converter.utils.hashing import content_hash
+from schemaorg_converter.flat_data.transform.cleaning_plugin import Plugin
+from schemaorg_converter.flat_data.transform.reshape import split_values
+from schemaorg_converter.utils.hashing import content_hash
 
 logger = logging.getLogger(__name__)
 

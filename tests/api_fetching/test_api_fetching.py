@@ -6,13 +6,13 @@ file's name, so the original source stays traceable via the fetch record."""
 import json
 import re
 
-from metadata_converter.api_fetching.config import (
+from schemaorg_converter.api_fetching.config import (
     ApiFetcherConfig,
     ApiFetchingConfig,
 )
-from metadata_converter.api_fetching.fetch import Record
-from metadata_converter.api_fetching.query_models import QueryTerm
-from metadata_converter.api_fetching.run import fetch_api_data, load_api_data
+from schemaorg_converter.api_fetching.fetch import Record
+from schemaorg_converter.api_fetching.query_models import QueryTerm
+from schemaorg_converter.api_fetching.run import fetch_api_data, load_api_data
 
 
 def api_config(fetched, loaded_base, provenance_dir, fetch_strategy="export_endpoint"):
@@ -33,10 +33,10 @@ def api_config(fetched, loaded_base, provenance_dir, fetch_strategy="export_endp
 def patch_query_and_fetch(monkeypatch, record):
     """Stubs the network so the source query yields this one record, fetched as a Dataset."""
     monkeypatch.setattr(
-        "metadata_converter.api_fetching.run.query_source", lambda extractor: [record]
+        "schemaorg_converter.api_fetching.run.query_source", lambda extractor: [record]
     )
     monkeypatch.setattr(
-        "metadata_converter.api_fetching.run.fetch_jsonld",
+        "schemaorg_converter.api_fetching.run.fetch_jsonld",
         lambda rec, extractor: {"@type": "Dataset", "@id": "Dataset_rec1.jsonld"},
     )
 

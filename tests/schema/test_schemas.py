@@ -11,8 +11,8 @@ from pathlib import Path
 import pytest
 from pydantic import AnyUrl
 
-from metadata_converter import get_schema
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter import get_schema
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     DefinedTerm,
     Person,
     PropertyValue,

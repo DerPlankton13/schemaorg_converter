@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from metadata_converter.flat_data.transform.add_columns import add_combined_columns, add_id
+from schemaorg_converter.flat_data.transform.add_columns import add_combined_columns, add_id
 
 
 # ---------------------------------------------------------------------------

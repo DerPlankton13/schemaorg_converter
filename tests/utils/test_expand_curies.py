@@ -1,4 +1,4 @@
-from metadata_converter.utils.jsonld import expand_curies_in_keys_and_values
+from schemaorg_converter.utils.jsonld import expand_curies_in_keys_and_values
 
 
 def test_expand_curies_in_keys_and_values_empty_prefixes_returns_unchanged():

@@ -14,7 +14,7 @@ from typing import Union
 import pytest
 from pydantic import Field
 
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     _SCHEMA_TYPE_REGISTRY,
     SchemaOrgBase,
     _collect_annotated_schema_types,

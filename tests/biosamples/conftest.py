@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from deepdiff import DeepDiff
 
-from metadata_converter.biosamples.config import (
+from schemaorg_converter.biosamples.config import (
     BiosamplesConfig,
     BiosamplesExtractorConfig,
 )

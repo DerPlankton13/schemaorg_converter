@@ -4,7 +4,7 @@ provenance file recording what it is ``about``, what it ``isBasedOn`` (both as
 import json
 import re
 
-from metadata_converter.utils.provenance_writer import write_provenance_file
+from schemaorg_converter.utils.provenance_writer import write_provenance_file
 
 
 def test_provenance_writes_document(tmp_path):

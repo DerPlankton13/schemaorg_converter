@@ -3,15 +3,15 @@
 import pytest
 from pydantic import AnyUrl
 
-from metadata_converter.schema_org_models.custom_models import Orcid
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.schema_org_models.custom_models import Orcid
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     CreativeWork,
     Organization,
     Person,
 )
-from metadata_converter.uplift.atomize import AtomizeApplier, atomize_blank_nodes
-from metadata_converter.uplift.entity_store import EntityStore
-from metadata_converter.utils.jsonld import SCHEMA_ORG_DEFAULT_CONTEXT
+from schemaorg_converter.uplift.atomize import AtomizeApplier, atomize_blank_nodes
+from schemaorg_converter.uplift.entity_store import EntityStore
+from schemaorg_converter.utils.jsonld import SCHEMA_ORG_DEFAULT_CONTEXT
 
 
 def test_atomize_blank_nodes_no_nested_schema_objects_returns_unchanged_and_empty_list():

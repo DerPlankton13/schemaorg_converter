@@ -3,7 +3,7 @@ flat_data broadcast @id pipeline."""
 
 import pytest
 
-from metadata_converter.utils.lookup_key import to_lookup_key
+from schemaorg_converter.utils.lookup_key import to_lookup_key
 
 
 @pytest.mark.parametrize(

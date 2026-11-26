@@ -16,7 +16,7 @@ projects/
 - `../CLAUDE.md` holds workspace-level conventions and loads automatically — follow it.
 - This is a **standalone, reusable package** with its own versioning and release
   cycle. It must **never** depend on the `paper` repo; the dependency direction
-  is one-way (`paper` → `metadata_converter`).
+  is one-way (`paper` → `schemaorg_converter`).
 - Changes here do not automatically propagate. `paper` pins a version explicitly,
   so keep the public API stable and documented.
 
@@ -43,7 +43,7 @@ python -m pytest "tests/biosamples/test_biosamples.py::test_extract_action[SAMEA
 ruff check src/
 
 # Run the CLI (phase is: fetch | load | uplift)
-converter <phase> <config.toml>
+schemaorg-convert <phase> <config.toml>
 ```
 
 Dependencies are managed with `uv`. The project uses `hatchling` as the build backend.
@@ -180,7 +180,7 @@ There are three source types plus a separate uplift config:
   to add units, then optionally "uplifts" the raw records into `Product` + `Action` JSON-LD pairs.
 - **`api`** — queries external APIs (currently Zenodo) and fetches JSON-LD records via either an export
   endpoint or HTML scraping.
-- **uplift config** — no `source_type`; used with `converter uplift` to post-process already-loaded JSON-LD via
+- **uplift config** — no `source_type`; used with `schemaorg-convert uplift` to post-process already-loaded JSON-LD via
   declarative rules. Operations: **enrich** (wrap a scalar in a custom PropertyValue subclass), **add** (set a fixed
   value), and **atomize** (extract blank nodes into their own
   entities). See the generic uplift subsection below.
@@ -220,7 +220,7 @@ leap during a rework than the smallest patch would need. This project is still e
 controlled by us, that the cost of such a leap is cheap and the cost of staying stuck in the original structure
 compounds. Don't let "we already built X here" be the reason X keeps growing where it is.
 
-### Schema.org models (`src/metadata_converter/schema_org_models/`)
+### Schema.org models (`src/schemaorg_converter/schema_org_models/`)
 
 - **`schemaorg_models.py`** — auto-generated Pydantic models for all schema.org types. Do not edit manually; regenerate
   with `schema_org_model_generator.py`. `SchemaOrgBase` is the root; it defines `@context`, `@type`, `@id`, and
@@ -255,7 +255,7 @@ compounds. Don't let "we already built X here" be the reason X keeps growing whe
   `model_fields` at call time, after the schema build has already completed, sidesteps that entirely — the fix runs at
   the default recursion limit, no `sys.setrecursionlimit` needed.
 
-### BioSamples uplifting (`src/metadata_converter/biosamples/`)
+### BioSamples uplifting (`src/schemaorg_converter/biosamples/`)
 
 **Project-specific code lives here.** `ProductBuilder` / `ActionBuilder` in
 `uplifting.py` carry hardcoded BIOcean5D assumptions (research-project @ids,
@@ -283,7 +283,7 @@ The uplifting logic in `uplifting.py` is the most complex part:
 - **`SampleUplifter`** — orchestrates both builders and appends any unconsumed properties to `additionalProperty` on
   both outputs.
 
-### Flat-data workflow (`src/metadata_converter/flat_data/`)
+### Flat-data workflow (`src/schemaorg_converter/flat_data/`)
 
 The config's `mapping` dict controls how tabular columns become schema.org properties. Each entry under a sheet name
 must have a `type` key (schema.org class name) and then property-to-column mappings:
@@ -314,7 +314,7 @@ dict[str, DataFrame]` — they receive the whole dataset (so they can read one s
 the built-in cleaning steps. They are discovered dynamically from a `plugin_dir`. After cleaning, sheets with no
 `mapping` entry are dropped (loaded only as plugin/broadcast sources).
 
-### Generic uplift (`src/metadata_converter/uplift/`)
+### Generic uplift (`src/schemaorg_converter/uplift/`)
 
 A **project-agnostic** post-processing stage over already-loaded JSON-LD — it knows nothing about specific @types or
 properties; the rules in `GenericUpliftConfig` drive everything. Already lives in its own top-level package (moved out
@@ -340,7 +340,7 @@ Cross-reference linking is not done
 here: it happens in graph space (`uplift_merge`, and SPARQL in `paper`). Output convention throughout: collapse to the
 shortest shape — 0 → `None`, 1 → scalar, ≥2 → list.
 
-### Metadata-collector workflow (`src/metadata_converter/api_fetching/`)
+### Metadata-collector workflow (`src/schemaorg_converter/api_fetching/`)
 
 Queries are described with `QueryTerm` (single `field: value`) or `QueryGroup` (AND/OR of terms/groups), serialised to
 Elasticsearch query-string syntax for Zenodo/DataCite. Sources that don't support compound queries (SEANOE, Figshare)

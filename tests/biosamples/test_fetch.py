@@ -1,7 +1,7 @@
 import json
 import re
 
-from metadata_converter.biosamples.fetch import get_metadata, sample_source_urls
+from schemaorg_converter.biosamples.fetch import get_metadata, sample_source_urls
 
 # ---------------------------------------------------------------------------
 # Provenance: source URLs and per-record provenance files
@@ -32,7 +32,7 @@ def fake_fetch_metadata(url: str, session) -> dict:
 def test_get_metadata_writes_fetch_provenance(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
-        "metadata_converter.biosamples.fetch.fetch_metadata", fake_fetch_metadata
+        "schemaorg_converter.biosamples.fetch.fetch_metadata", fake_fetch_metadata
     )
     (tmp_path / "fetched").mkdir()
 

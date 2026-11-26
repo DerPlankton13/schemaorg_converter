@@ -1,4 +1,4 @@
-# metadata_converter
+# schemaorg_converter
 
 A CLI tool that converts source-specific metadata into schema.org JSON-LD files,
 driven by a TOML config. It supports three ingest workflows and a separate
@@ -28,7 +28,7 @@ genuinely reusable. See [TODO.md](TODO.md) for the planned cleanup notes.
 ## Installation
 
 ```bash
-pip install metadata_converter
+pip install schemaorg-converter
 ```
 
 During development (editable install):
@@ -40,7 +40,7 @@ uv pip install -e .
 ## Usage
 
 ```bash
-converter <phase> <config.toml>
+schemaorg-convert <phase> <config.toml>
 ```
 
 `phase` is one of `fetch`, `ingest`, or `uplift`. The `workflow_type` key in the

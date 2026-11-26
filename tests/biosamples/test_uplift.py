@@ -3,9 +3,9 @@ import shutil
 
 import pytest
 
-from metadata_converter.biosamples.config import BiosamplesUpliftRecordConfig
-from metadata_converter.biosamples.run import uplift_record_biosamples
-from metadata_converter.biosamples.uplifting import SampleUplifter
+from schemaorg_converter.biosamples.config import BiosamplesUpliftRecordConfig
+from schemaorg_converter.biosamples.run import uplift_record_biosamples
+from schemaorg_converter.biosamples.uplifting import SampleUplifter
 from tests.biosamples.conftest import DATA_DIR, assert_no_diff, load_json, strip_none
 
 SAMPLE_IDS = ["SAMEA112489011", "SAMEA111477556", "SAMEA118673980"]

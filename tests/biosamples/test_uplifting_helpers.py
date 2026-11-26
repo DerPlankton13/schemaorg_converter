@@ -1,6 +1,6 @@
 import pytest
 
-from metadata_converter.biosamples.uplifting import (
+from schemaorg_converter.biosamples.uplifting import (
     ActionBuilder,
     SampleRecord,
     build_defined_term,

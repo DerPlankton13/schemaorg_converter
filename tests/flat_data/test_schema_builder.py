@@ -1,7 +1,7 @@
 """Tests for the flat_data schema_builder: AST parsing, column resolution, evaluation."""
 import pytest
 
-from metadata_converter.flat_data.transform.schema_builder import (
+from schemaorg_converter.flat_data.transform.schema_builder import (
     ColumnRef,
     Literal,
     Nested,
@@ -12,7 +12,7 @@ from metadata_converter.flat_data.transform.schema_builder import (
     parse_mapping,
     resolve_column,
 )
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     Organization,
     Person,
     PropertyValue,

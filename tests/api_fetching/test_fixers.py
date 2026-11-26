@@ -1,5 +1,5 @@
 """Tests for source-specific JSON-LD repair fixers applied before schema validation."""
-from metadata_converter.api_fetching.fixers import FIXERS, fix_zenodo_funding_url
+from schemaorg_converter.api_fetching.fixers import FIXERS, fix_zenodo_funding_url
 
 
 def test_fix_zenodo_funding_url_unwraps_url_object_in_list():

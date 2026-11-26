@@ -4,8 +4,8 @@ import shutil
 
 import pytest
 
-from metadata_converter.biosamples.config import BiosamplesUpliftRecordConfig
-from metadata_converter.biosamples.run import load_biosamples, uplift_record_biosamples
+from schemaorg_converter.biosamples.config import BiosamplesUpliftRecordConfig
+from schemaorg_converter.biosamples.run import load_biosamples, uplift_record_biosamples
 from tests.biosamples.conftest import (
     DATA_DIR,
     assert_no_diff,

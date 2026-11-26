@@ -12,18 +12,18 @@ import copy
 import pandas as pd
 import pytest
 
-from metadata_converter.config_shared import ExcelExtractorConfig
-from metadata_converter.flat_data.config import (
+from schemaorg_converter.config_shared import ExcelExtractorConfig
+from schemaorg_converter.flat_data.config import (
     BroadcastIdRef,
     CleaningConfig,
     FlatDataConfig,
 )
-from metadata_converter.flat_data.transform.id_refs_broadcasting import (
+from schemaorg_converter.flat_data.transform.id_refs_broadcasting import (
     broadcast_id_refs,
     extract_inline_id_ref_broadcasts,
     prepare_id_ref_broadcast,
 )
-from metadata_converter.schema_org_models.schemaorg_models import DataCatalog, Person
+from schemaorg_converter.schema_org_models.schemaorg_models import DataCatalog, Person
 
 # ---------------------------------------------------------------------------
 # Helpers

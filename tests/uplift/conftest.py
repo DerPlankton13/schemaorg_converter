@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from metadata_converter.uplift import run_uplift
-from metadata_converter.uplift.config import GenericUpliftConfig
+from schemaorg_converter.uplift import run_uplift
+from schemaorg_converter.uplift.config import GenericUpliftConfig
 
 
 def write_jsonld(path: Path, data: dict) -> None:

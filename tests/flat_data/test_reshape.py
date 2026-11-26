@@ -11,7 +11,7 @@ is done.
 import pandas as pd
 import pytest
 
-from metadata_converter.flat_data.transform.reshape import split_field
+from schemaorg_converter.flat_data.transform.reshape import split_field
 
 # ---------------------------------------------------------------------------
 # split_field — delimiter recognition

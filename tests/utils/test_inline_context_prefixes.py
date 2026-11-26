@@ -1,6 +1,6 @@
 import pytest
 
-from metadata_converter.utils.jsonld import inline_context_prefixes
+from schemaorg_converter.utils.jsonld import inline_context_prefixes
 
 
 def test_inline_context_prefixes_missing_sets_default_vocab():

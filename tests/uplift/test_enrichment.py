@@ -9,16 +9,16 @@ import logging
 
 import pytest
 
-from metadata_converter.uplift.config import (
+from schemaorg_converter.uplift.config import (
     AdditionRule,
     Condition,
     EnrichmentRule,
     GenericUpliftConfig,
 )
-from metadata_converter.uplift.enrichment import EnrichmentApplier
-from metadata_converter.uplift.entity_store import EntityStore
-from metadata_converter.schema_org_models.custom_models import DOI, ISBN, ISSN, Orcid
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.uplift.enrichment import EnrichmentApplier
+from schemaorg_converter.uplift.entity_store import EntityStore
+from schemaorg_converter.schema_org_models.custom_models import DOI, ISBN, ISSN, Orcid
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     Dataset,
     Person,
     PropertyValue,

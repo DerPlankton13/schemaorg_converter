@@ -10,14 +10,14 @@ import logging
 
 import pytest
 
-from metadata_converter.uplift.add import AddApplier
-from metadata_converter.uplift.config import (
+from schemaorg_converter.uplift.add import AddApplier
+from schemaorg_converter.uplift.config import (
     AdditionRule,
     EnrichmentRule,
     GenericUpliftConfig,
 )
-from metadata_converter.uplift.entity_store import EntityStore
-from metadata_converter.schema_org_models.schemaorg_models import (
+from schemaorg_converter.uplift.entity_store import EntityStore
+from schemaorg_converter.schema_org_models.schemaorg_models import (
     Person,
     Project,
     PropertyValue,

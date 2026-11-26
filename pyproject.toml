@@ -1,5 +1,5 @@
 [project]
-name = "metadata-converter"
+name = "schemaorg-converter"
 version = "0.1.0"
 description = "This converter will help you create linked metadata as json-ld files from a flat input."
 readme = "README.md"
@@ -32,7 +32,7 @@ dev = [
 ]
 
 [project.scripts]
-converter = "metadata_converter.main:main"
+schemaorg-convert = "schemaorg_converter.main:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -51,4 +51,4 @@ line-length = 88
 [tool.ruff.lint.per-file-ignores]
 # SchemaOrgBase in the generator references PropertyValue — a name that exists only
 # in the generated output module, where it resolves as a forward reference.
-"src/metadata_converter/schema_org_models/schema_org_model_generator.py" = ["F821"]
+"src/schemaorg_converter/schema_org_models/schema_org_model_generator.py" = ["F821"]

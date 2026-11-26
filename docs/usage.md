@@ -1,6 +1,6 @@
-# metadata_converter — Usage Guide
+# schemaorg_converter — Usage Guide
 
-`metadata_converter` is a CLI tool that converts source-specific metadata into
+`schemaorg_converter` is a CLI tool that converts source-specific metadata into
 JSON-LD files conforming to schema.org, driven by a TOML config. It supports
 three independent load workflows and a separate uplift step.
 
@@ -13,13 +13,13 @@ three independent load workflows and a separate uplift step.
 uv pip install -e .
 
 # Or from PyPI
-pip install metadata_converter
+pip install schemaorg-converter
 ```
 
 ## Running the CLI
 
 ```bash
-converter <phase> <config.toml>
+schemaorg-convert <phase> <config.toml>
 ```
 
 `phase` is one of `fetch`, `load`, `uplift_record`, `uplift`, or `uplift_merge`. The `source_type` key in the
@@ -134,7 +134,7 @@ defines a `Plugin` subclass implementing `run`:
 ```python
 # plugins/my_plugin.py
 import pandas as pd
-from metadata_converter.flat_data.transform.cleaning_plugin import Plugin
+from schemaorg_converter.flat_data.transform.cleaning_plugin import Plugin
 
 class MyPlugin(Plugin):
     def run(self, data: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
@@ -331,7 +331,7 @@ value = "biocean5d"
 Post-processes already-loaded JSON-LD: enriches scalars, adds fixed values,
 and extracts blank nodes into their own entities. It runs
 *after* all `load` workflows have completed. The uplift config has no
-`source_type`; it is used exclusively with `converter uplift`. Matching entities
+`source_type`; it is used exclusively with `schemaorg-convert uplift`. Matching entities
 across sources is not done here; it happens in graph space (see `uplift_merge`).
 
 ```toml

@@ -4,8 +4,8 @@ refines an entity in place, isBasedOn's @id equals about's @id — the stage
 distinguishes them."""
 import json
 
-from metadata_converter.uplift import run_uplift
-from metadata_converter.uplift.config import GenericUpliftConfig
+from schemaorg_converter.uplift import run_uplift
+from schemaorg_converter.uplift.config import GenericUpliftConfig
 from tests.uplift.conftest import load_jsonld, write_jsonld
 
 

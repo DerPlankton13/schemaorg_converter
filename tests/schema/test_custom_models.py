@@ -8,7 +8,7 @@ re-trigger the same validator and recurse infinitely).
 import pytest
 from pydantic import ValidationError
 
-from metadata_converter.schema_org_models.custom_models import DOI, ISBN, ISSN
+from schemaorg_converter.schema_org_models.custom_models import DOI, ISBN, ISSN
 
 
 @pytest.mark.parametrize(

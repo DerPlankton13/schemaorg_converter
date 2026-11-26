@@ -4,8 +4,8 @@ import shutil
 
 import pytest
 
-from metadata_converter.biosamples.fetch import fuse_metadata
-from metadata_converter.biosamples.run import load_biosamples
+from schemaorg_converter.biosamples.fetch import fuse_metadata
+from schemaorg_converter.biosamples.run import load_biosamples
 from tests.biosamples.conftest import (
     DATA_DIR,
     assert_no_diff,

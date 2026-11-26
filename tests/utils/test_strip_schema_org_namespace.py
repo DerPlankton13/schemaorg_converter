@@ -1,4 +1,4 @@
-from metadata_converter.utils.jsonld import strip_schema_org_namespace
+from schemaorg_converter.utils.jsonld import strip_schema_org_namespace
 
 
 def test_strip_schema_org_namespace_top_level_type_stripped():

@@ -22,11 +22,11 @@ import pandas as pd
 import pytest
 from rdflib import SDO, Graph, URIRef
 
-from metadata_converter.config import load_source_config, load_uplift_config
-from metadata_converter.flat_data.run import load_flat_data
-from metadata_converter.uplift import run_uplift
-from metadata_converter.uplift.merge import merge_entities_by_identifier
-from metadata_converter.utils.graph_helpers import load_graph
+from schemaorg_converter.config import load_source_config, load_uplift_config
+from schemaorg_converter.flat_data.run import load_flat_data
+from schemaorg_converter.uplift import run_uplift
+from schemaorg_converter.uplift.merge import merge_entities_by_identifier
+from schemaorg_converter.utils.graph_helpers import load_graph
 
 DATA_DIR = Path(__file__).parent / "data"
 LOAD_SCENARIOS = [
