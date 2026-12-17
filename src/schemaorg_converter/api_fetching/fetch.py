@@ -37,17 +37,22 @@ Examples
 --------
 ::
 
-    from metadata_collector import (
-        ApiFetcherConfig, QueryTerm, QueryGroup, query_source, fetch_jsonld,
-    )
+    from schemaorg_converter.api_fetching.config import ApiFetcherConfig
+    from schemaorg_converter.api_fetching.fetch import fetch_jsonld, query_source
+    from schemaorg_converter.api_fetching.query_models import QueryGroup, QueryTerm
 
     # Query the Zenodo BIOcean5D community
-    records = query_source(ApiFetcherConfig(
+    zenodo_config = ApiFetcherConfig(
         api_url="https://zenodo.org/api/records",
         query=QueryTerm(field="communities", value="horizoneurope_biocean5d"),
         fetch_strategy="export_endpoint",
         export_url_template="https://zenodo.org/records/{record_id}/export/json-ld",
-    ))
+    )
+    records = query_source(zenodo_config)
+
+    # Fetch JSON-LD for each discovered record
+    for record in records:
+        jsonld = fetch_jsonld(record, zenodo_config)
 
     # Query DataCite by award number or project name
     records = query_source(ApiFetcherConfig(
@@ -58,10 +63,6 @@ Examples
         ]),
         fetch_strategy="html_jsonld",
     ))
-
-    # Fetch JSON-LD for each discovered record
-    for record in records:
-        jsonld = fetch_jsonld(record, config)
 """
 
 import functools
