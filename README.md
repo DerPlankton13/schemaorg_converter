@@ -18,12 +18,12 @@ sheet/property names, OBI codes, and the shape of the produced
 
 For other projects, **forking is currently the cleanest path**. The hardcoded
 points are listed in
-[docs/implementation.md](docs/implementation.md#hardcoded-project-specifics)
+[docs/implementation.md](https://github.com/DerPlankton13/schemaorg_converter/blob/main/docs/implementation.md#hardcoded-project-specifics)
 with suggested directions for making them config-driven. The intent is to keep
 the door open: a future contributor with the resources could lift the
 project-specific logic into a template (similar to how `flat_data` uplift is
 already declarative via its uplift rules), at which point the package would become
-genuinely reusable. See [TODO.md](TODO.md) for the planned cleanup notes.
+genuinely reusable.
 
 ## Installation
 
@@ -57,8 +57,8 @@ config selects the workflow. Add `--log-level debug` for verbose output.
 
 ## Documentation
 
-- [Usage guide](docs/usage.md) — config syntax and workflow examples
-- [Implementation reference](docs/implementation.md) — internal architecture
+- [Usage guide](https://github.com/DerPlankton13/schemaorg_converter/blob/main/docs/usage.md) — config syntax and workflow examples
+- [Implementation reference](https://github.com/DerPlankton13/schemaorg_converter/blob/main/docs/implementation.md) — internal architecture
 
 ## Usage
 

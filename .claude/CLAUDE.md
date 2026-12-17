@@ -9,11 +9,11 @@ This repository is part of a two-repo workspace:
 ```
 projects/
 ├── CLAUDE.md             # workspace overview & cross-repo conventions (loads automatically)
-├── metadata_converter/   # this repo — reusable package, released on PyPI
+├── schemaorg_converter/   # this repo — reusable package, released on PyPI
 └── paper/                # consumes this package: BIOcean5D metadata-graph pipeline & paper
 ```
 
-- `../CLAUDE.md` holds workspace-level conventions and loads automatically — follow it.
+- The workspace `CLAUDE.md` (in this repo's parent folder) holds workspace-level conventions and loads automatically — follow it.
 - This is a **standalone, reusable package** with its own versioning and release
   cycle. It must **never** depend on the `paper` repo; the dependency direction
   is one-way (`paper` → `schemaorg_converter`).
@@ -205,7 +205,7 @@ nature:
   fixers and builds no Pydantic model, so the fused JSON-LD is neither repaired nor schema.org-validated before being
   written to `loaded_base`. `flat_data` and `api` both construct/validate a `SchemaOrgBase` model at load time;
   biosamples only does so one stage later, at uplift (`Product`/`Action` construction). See
-  [`TODO.md`](TODO.md#load_biosamples-skips-the-repairvalidation-that-load-does-elsewhere) — this needs a decision
+  [`TODO.md`](../TODO.md#load_biosamples-skips-the-repairvalidation-that-load-does-elsewhere) — this needs a decision
   before being treated as either a bug or a documented permanent asymmetry.
 - **Uplift (entity space)** — declarative post-processing that must be written into the artifact: enriching
   scalars, adding fixed values, renaming properties, and atomizing blank nodes into their own entities.
@@ -307,7 +307,7 @@ Fan-out applies to any multi-value column in a nested block, so the config autho
 whereas fanning a descriptor like `keywords` over a block identified by `name` produces near-duplicate nodes and
 defeats the content-hash deduplication in `uplift/atomize.py`. Descriptive multi-value columns belong on the parent
 entity; when the parent class does not declare the property, it is folded into `additionalProperty` as one
-`PropertyValue` per value. See "Splitting multi-value cells" in [`docs/usage.md`](docs/usage.md).
+`PropertyValue` per value. See "Splitting multi-value cells" in [`docs/usage.md`](../docs/usage.md).
 
 Cleaning plugins subclass `Plugin` (`transform/cleaning_plugin.py`) and implement `run(data: dict[str, DataFrame]) ->
 dict[str, DataFrame]` — they receive the whole dataset (so they can read one sheet and write another) and run before

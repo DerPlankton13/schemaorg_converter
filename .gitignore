@@ -1,5 +1,7 @@
 /.venv/
 /.idea/
+/.claude/*
+!/.claude/CLAUDE.md
 
 *.json
 *.jsonld
