@@ -15,19 +15,20 @@ from schemaorg_converter.config import (
 )
 from schemaorg_converter.uplift.config import UpliftMergeConfig
 
-UpliftConfig = BiosamplesUpliftRecordConfig | GenericUpliftConfig
-
 
 def parse_cli() -> tuple[
     str,
     FlatDataConfig
     | BiosamplesConfig
     | ApiFetchingConfig
-    | UpliftConfig
+    | GenericUpliftConfig
+    | BiosamplesUpliftRecordConfig
     | UpliftMergeConfig,
     int,
 ]:
-    parser = argparse.ArgumentParser(description="schema.org converter")
+    parser = argparse.ArgumentParser(
+        description="The schema.org converter provides functionality for harmonising "
+                    "metadata from different sources to schema.org.")
     parser.add_argument(
         "phase",
         choices=["fetch", "load", "uplift_record", "uplift", "uplift_merge"],
@@ -43,13 +44,16 @@ def parse_cli() -> tuple[
     args = parser.parse_args()
     logging_level = getattr(logging, args.log_level.upper())
 
-    if args.phase == "uplift":
-        config = load_uplift_config(args.config)
-    elif args.phase == "uplift_record":
-        config = load_uplift_record_config(args.config)
-    elif args.phase == "uplift_merge":
-        config = load_uplift_merge_config(args.config)
-    else:
-        config = load_source_config(args.config)
+    match args.phase:
+        case "fetch" | "load":
+            config = load_source_config(args.config)
+        case "uplift_record":
+            config = load_uplift_record_config(args.config)
+        case "uplift":
+            config = load_uplift_config(args.config)
+        case "uplift_merge":
+            config = load_uplift_merge_config(args.config)
+        case _:
+            raise ValueError(f"No config loader for phase {args.phase!r}")
 
     return args.phase, config, logging_level
