@@ -1,9 +1,11 @@
 [project]
 name = "schemaorg-converter"
 version = "0.1.0"
-description = "This converter will help you create linked metadata as json-ld files from a flat input."
+description = "Provides functionality for harmonising metadata from different sources to schema.org."
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Jan-Hendrik Plank" }]
+keywords = ["schema.org", "Linked Open Data", "LOD", "Knowledge Graph", "Metadata", "Harmonisation", "Biosamples", "Excel"]
 requires-python = ">=3.12"
 dependencies = [
     "beautifulsoup4>=4.14.3",
